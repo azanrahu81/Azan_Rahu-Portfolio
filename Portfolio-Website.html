@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Professional Portfolio</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #050b24;
+            color: white;
+        }
+
+        nav {
+            width: 100%;
+            background: rgba(3, 6, 23, .8);
+            backdrop-filter: blur(10px);
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, .4);
+        }
+
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #a855f7;
+            letter-spacing: 1px;
+        }
+
+
+        .menu {
+            display: flex;
+            gap: 25px;
+        }
+
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 17px;
+            position: relative;
+            transition: .3s;
+        }
+
+
+        nav a::after {
+            content: "";
+            position: absolute;
+            width: 0;
+            height: 3px;
+            background: #a855f7;
+            left: 0;
+            bottom: -8px;
+            transition: .3s;
+        }
+
+
+        nav a:hover {
+            color: #a855f7;
+        }
+
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+
+        @media(max-width:700px) {
+
+            nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .menu {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+        }
+
+        .hero {
+            height: 600px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 70px;
+            background: radial-gradient(circle, #312e81, #050b24);
+        }
+
+        .hero img {
+            width: 260px;
+            height: 260px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid #a855f7;
+            box-shadow: 0 0 40px #a855f7;
+        }
+
+        .hero h1 {
+            font-size: 55px;
+        }
+
+        .hero h2 {
+            color: #a855f7;
+            font-size: 30px;
+        }
+
+        .hero p {
+            margin-top: 20px;
+            font-size: 20px;
+            color: #ddd;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 14px 35px;
+            background: #a855f7;
+            color: white;
+            border-radius: 30px;
+            text-decoration: none;
+        }
+
+        section {
+            padding: 70px 10%;
+            text-align: center;
+        }
+
+        .title {
+            font-size: 40px;
+            color: #a855f7;
+            margin-bottom: 30px;
+        }
+
+        .about {
+            background: linear-gradient(90deg, #0f172a, #111827);
+        }
+
+        .about p {
+            max-width: 700px;
+            margin: auto;
+            font-size: 20px;
+            line-height: 1.8;
+            color: #ddd;
+        }
+
+        .skill-box {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .skill {
+            background: #111827;
+            width: 160px;
+            padding: 25px;
+            margin: 15px;
+            border-radius: 15px;
+            box-shadow: 0 0 20px #312e81;
+            font-size: 18px;
+            transition: .3s;
+            cursor: pointer;
+        }
+
+        .skill i {
+            font-size: 40px;
+            color: #a855f7;
+            margin-bottom: 15px;
+        }
+
+        .skill:hover {
+            transform: translateY(-10px);
+        }
+
+        .projects {
+            background: #080d2a;
+        }
+
+        .card {
+            display: inline-block;
+            width: 280px;
+            background: #111827;
+            padding: 25px;
+            margin: 15px;
+            border-radius: 20px;
+            box-shadow: 0 0 20px rgba(168, 85, 247, .4);
+            transition: .3s;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+        }
+
+        .card h3 {
+            color: #a855f7;
+            margin-bottom: 15px;
+        }
+
+        .education {
+            background: linear-gradient(135deg, #0f172a, #312e81);
+        }
+
+        .edu-card {
+            width: 350px;
+            margin: auto;
+            padding: 30px;
+            background: #111827;
+            border-radius: 20px;
+            box-shadow: 0 0 25px rgba(168, 85, 247, .4);
+        }
+
+        .edu-card i {
+            font-size: 45px;
+            color: #a855f7;
+            margin-bottom: 15px;
+        }
+
+        .edu-card h3 {
+            font-size: 25px;
+            margin-bottom: 15px;
+        }
+
+        .edu-card p {
+            color: #ddd;
+            font-size: 18px;
+        }
+
+        .edu-card span {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 8px 20px;
+            background: #a855f7;
+            border-radius: 20px;
+        }
+
+        .certificates {
+            background: linear-gradient(135deg, #0f172a, #312e81);
+        }
+
+        .certificate-box {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .certificate-card {
+            width: 280px;
+            padding: 30px;
+            background: #111827;
+            border-radius: 20px;
+            box-shadow: 0 0 25px rgba(168, 85, 247, .4);
+            transition: .3s;
+        }
+
+        .certificate-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .certificate-card i {
+            font-size: 40px;
+            color: #a855f7;
+            margin-bottom: 15px;
+        }
+
+        .certificate-card h3 {
+            color: #a855f7;
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+
+        .certificate-card p {
+            color: #ddd;
+        }
+
+        .certificate-card span a {
+
+            display: inline-block;
+
+            margin-top: 15px;
+
+            padding: 8px 25px;
+
+            background: #a855f7;
+
+            color: white;
+
+            border-radius: 20px;
+
+            text-decoration: none;
+
+            transition: .3s;
+
+        }
+
+
+        .certificate-card span a:hover {
+
+            background: #6d28d9;
+
+            transform: scale(1.05);
+
+        }
+
+        .contact-box {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .contact-box div {
+            background: #111827;
+            width: 250px;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 0 20px rgba(168, 85, 247, .4);
+            transition: .3s;
+        }
+
+        .contact-box div:hover {
+            transform: translateY(-10px);
+        }
+
+        .contact-box i {
+            font-size: 35px;
+            color: #a855f7;
+            margin-bottom: 15px;
+        }
+
+        .contact-box h3 {
+            color: #a855f7;
+            margin-bottom: 10px;
+        }
+
+        .contact-box p,
+        .contact-box a {
+            color: #ddd;
+            text-decoration: none;
+            font-size: 16px;
+        }
+
+        input,
+        textarea {
+            width: 350px;
+            padding: 15px;
+            margin: 10px;
+            background: #020617;
+            color: white;
+            border: 1px solid #555;
+            border-radius: 10px;
+        }
+
+        textarea {
+            height: 120px;
+        }
+
+        button {
+            padding: 14px 40px;
+            background: #a855f7;
+            color: white;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        button:hover {
+            background: #6d28d9;
+            transform: scale(1.05);
+        }
+
+        @media(max-width:700px) {
+
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                height: auto;
+                padding: 50px 20px;
+            }
+
+            .hero h1 {
+                font-size: 35px;
+            }
+
+            .hero img {
+                width: 200px;
+                height: 200px;
+            }
+
+            input,
+            textarea {
+                width: 90%;
+            }
+
+            .edu-card,
+            .card,
+            .certificate-card {
+                width: 90%;
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 8px;
+            }
+
+        }
+    </style>
+</head>
+
+
+<body>
+    <nav>
+        <a href="#">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#education">Education</a>
+        <a href="#certificates">Certificates</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="hero">
+        <img src="azan.jpeg">
+        <div>
+            <h1>Azan Rahu</h1>
+            <h2>Java Developer</h2>
+            <p>Building Desktop & Web Applications</p>
+            <a class="btn" href="AzanRahuCV..7.pdf" target="_blank">View CV</a>
+        </div>
+    </div>
+
+    <section class="about" id="about">
+        <h2 class="title">About Me</h2>
+        <p> I am a Java Developer and BS Information Technology graduate from
+            University of Sindh, Jamshoro (2025). I have around 4 years of experience
+            in Java development, working on Desktop Applications and Web Applications
+            using Java, Spring Boot, REST APIs, React.js and MySQL. I have developed projects like Product Management
+            System, Employee Management
+            System, Attendance Management System and E-commerce Web Application.
+            I also have 3 years of teaching experience at Dynamic Training Solution
+            Hyderabad, where I teach Java, Web Development, C++, CIT and DIT courses.
+        </p>
+    </section>
+
+    <section id="skills">
+        <h2 class="title">My Skills</h2>
+        <div class="skill-box">
+            <div class="skill">
+                <i class="fa-brands fa-java"></i>
+                <br>
+                Java
+            </div>
+
+            <div class="skill">
+                <i class="fa-solid fa-leaf"></i>
+                <br>
+                Spring Boot
+            </div>
+
+            <div class="skill">
+                <i class="fa-solid fa-laptop-code"></i>
+                <br>
+                Web Design
+            </div>
+
+            <div class="skill">
+                <i class="fa-solid fa-database"></i>
+                <br>
+                MySQL
+            </div>
+
+            <div class="skill">
+                <i class="fa-solid fa-sitemap"></i>
+                <br>
+                Data Structure
+            </div>
+
+        </div>
+    </section>
+
+
+    <section class="projects" id="projects">
+        <h2 class="title">My Projects</h2>
+
+        <div class="card">
+            <h3>Product Management System</h3>
+            <p> React.js + Spring Boot + REST API + MySQL</p>
+        </div>
+
+        <div class="card">
+            <h3>Chat Application</h3>
+            <p>Java Socket Programming Two Way Communication System
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Employee Management System</h3>
+            <p>Spring Boot + MySQL CRUD Operations + REST API</p>
+        </div>
+
+        <div class="card">
+            <h3>Student Management System</h3>
+            <p>Spring Boot + MySQL HTML CSS JavaScript</p>
+        </div>
+
+        <div class="card">
+            <h3>Hospital Management System</h3>
+            <p>Java Swing + DatabaseDesktop Application</p>
+        </div>
+
+        <div class="card">
+            <h3>Shopiverse E-Commerce</h3>
+            <p>Spring Boot + Thymeleaf HTML CSS JavaScript
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Portfolio Website</h3>
+            <p>HTML CSS JavaScriptResponsive Design</p>
+        </div>
+    </section>
+
+    <section class="education" id="education">
+        <h2 class="title">Education</h2>
+        <div class="edu-card">
+            <i class="fa-solid fa-graduation-cap"></i>
+            <h3>BS Information Technology (BSIT)</h3>
+            <p> University of Sindh, Jamshoro </p>
+            <span> Graduated: December 2025</span>
+        </div>
+    </section>
+
+    <section class="certificates" id="certificates">
+
+        <h2 class="title">Certificates</h2>
+
+        <div class="certificate-box">
+
+            <div class="certificate-card">
+                <i class="fa-solid fa-certificate"></i>
+                <h3>Java Developer Internship</h3>
+                <p>Digital Empowerment of Pakistan</p>
+                <span><a href="certificates/java-internship.jpeg" target="_blank"> 2024</a></span>
+            </div>
+
+            <div class="certificate-card">
+                <i class="fa-solid fa-award"></i>
+                <h3>Java Internship Certificate</h3>
+                <p>Apex Institute Hyderabad</p>
+                <span><a href="Java_Internship_Certificate.jpg" target="_blank"> 2024 </a></span>
+            </div>
+
+            <div class="certificate-card">
+                <i class="fa-solid fa-chalkboard-user"></i>
+                <h3>Trainer Award Certificate</h3>
+                <p>Dynamic Training Solution Hyderabad</p>
+                <span><a href="certificates/java-internship.jpeg" target="_blank"> 2024</a></span>
+                <br>
+            </div>
+
+
+
+            <div class="certificate-card">
+                <i class="fa-solid fa-laptop-code"></i>
+                <h3>ServiceNow Internship</h3>
+                <p>Net2Apps Software</p>
+                <span> <a href="certificates/java-internship.jpeg" target="_blank">2026</a> </span>
+            </div>
+
+            <div class="certificate-card">
+                <i class="fa-solid fa-computer"></i>
+                <h3>Certificate FYP Project</h3>
+                <p>Sindh University Jamshoro in 2026 </p>
+                <span> <a href="Certificate_FYP_Project.jpeg" target="_blank">2026</a> </span>
+            </div>
+        </div>
+
+    </section>
+
+    <section class="contact" id="contact">
+        <h2 class="title">Contact Me</h2>
+        <div class="contact-box">
+            <div>
+                <i class="fa-solid fa-location-dot"></i>
+                <h3>Location</h3>
+                <p>Ali Palace Qasimabad Hyderabad</p>
+            </div>
+            <div>
+                <i class="fa-solid fa-phone"></i>
+                <h3>Phone</h3>
+                <p>03099121074</p>
+            </div>
+            <div>
+                <i class="fa-solid fa-envelope"></i>
+                <h3>Email</h3>
+                <p>azanrahu81@gmail.com</p>
+            </div>
+
+            <div>
+                <i class="fa-brands fa-github"></i>
+                <h3>Github</h3>
+                <a href="https://github.com/azanrahu81/Java">GitHub Profile </a>
+            </div>
+
+            <div>
+                <i class="fa-brands fa-linkedin"></i>
+                <h3>LinkedIn</h3>
+                <a href="https://www.linkedin.com/in/azan-rahu-a26b31303">LinkedIn Profile </a>
+            </div>
+
+
+            <div>
+                <i class="fa-solid fa-briefcase"></i>
+                <h3>Availability</h3>
+                <p>Open for Java Development & Teaching Opportunities</p>
+            </div>
+
+
+        </div>
+        <br><br>
+        <h2 class="title">Send Message</h2>
+        <input placeholder="Your Name">
+        <br>
+        <input placeholder="Your Email">
+        <br>
+        <textarea placeholder="Your Message"></textarea>
+        <br>
+        <button> Send Message</button>
+    </section>
+</body>
+
+</html>
